@@ -1,25 +1,34 @@
-import app from "./app";
-import { logger } from "./lib/logger";
+import "dotenv/config";
+import cors from "cors";
+import express from "express";
+import { z } from "zod";
+import { getSampleListings } from "./listings.js";
 
-const rawPort = process.env["PORT"];
+const env = z.object({
+  PORT: z.coerce.number().default(8787),
+  WEB_ORIGIN: z.string().url().default("http://localhost:5173"),
+  DATABASE_URL: z.string().optional(),
+  CLERK_SECRET_KEY: z.string().optional()
+}).parse(process.env);
 
-if (!rawPort) {
-  throw new Error(
-    "PORT environment variable is required but was not provided.",
-  );
-}
+const app = express();
 
-const port = Number(rawPort);
+app.use(cors({ origin: env.WEB_ORIGIN, credentials: true }));
+app.use(express.json());
 
-if (Number.isNaN(port) || port <= 0) {
-  throw new Error(`Invalid PORT value: "${rawPort}"`);
-}
+app.get("/health", (_req, res) => {
+  res.json({
+    ok: true,
+    service: "josh-wisdom-realtor-api",
+    databaseConfigured: Boolean(env.DATABASE_URL),
+    clerkConfigured: Boolean(env.CLERK_SECRET_KEY)
+  });
+});
 
-app.listen(port, (err) => {
-  if (err) {
-    logger.error({ err }, "Error listening on port");
-    process.exit(1);
-  }
+app.get("/api/listings", (_req, res) => {
+  res.json({ listings: getSampleListings() });
+});
 
-  logger.info({ port }, "Server listening");
+app.listen(env.PORT, () => {
+  console.log(`Josh Wisdom Realtor API listening on ${env.PORT}`);
 });
