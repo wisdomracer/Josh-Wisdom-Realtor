@@ -1,0 +1,22 @@
+{
+  "name": "josh-wisdom-realtor",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "corepack pnpm --parallel --filter @hfa/propflow --filter @hfa/api-server dev",
+    "dev:web": "corepack pnpm --filter @hfa/propflow dev",
+    "dev:api": "corepack pnpm --filter @hfa/api-server dev",
+    "build": "corepack pnpm --recursive build",
+    "typecheck": "corepack pnpm --recursive typecheck",
+    "lint": "corepack pnpm --recursive lint"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  },
+  "pnpm": {
+    "overrides": {
+      "postcss": "^8.5.10"
+    }
+  },
+  "packageManager": "pnpm@9.12.3"
+}
