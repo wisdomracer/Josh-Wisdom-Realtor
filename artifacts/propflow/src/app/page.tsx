@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, Check, Phone } from "lucide-react";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
+import { ListingFeeOffer } from "../components/ListingFeeOffer";
 import { TrackedLink } from "../components/TrackedLink";
 import { getBlogPostsNewestFirst, getBlogReadingTime } from "../lib/blog-posts";
 import { leadMagnets } from "../lib/lead-magnets";
@@ -136,6 +137,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <ListingFeeOffer />
 
       <section aria-label="Verified service context" className="border-b border-stone-200 bg-white">
         <div className="mx-auto grid max-w-7xl divide-y divide-stone-200 px-5 sm:grid-cols-2 sm:divide-x sm:divide-y-0 md:px-10 lg:grid-cols-4">
