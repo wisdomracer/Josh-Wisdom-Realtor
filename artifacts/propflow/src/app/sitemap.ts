@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "../lib/site";
+import { listingFeeEnabled, listingFeePath, listingFeeTomballPath } from "../lib/listing-fee";
 import { blogPosts } from "../lib/blog-posts";
 import { leadMagnets } from "../lib/lead-magnets";
 import { indexableSeoLandingPages } from "../lib/seo-pages";
@@ -9,6 +10,7 @@ const siteLastModified = new Date("2026-08-30T00:00:00-05:00");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
+    ...(listingFeeEnabled ? [listingFeePath, listingFeeTomballPath].map(path => ({ url: absoluteUrl(path), lastModified: new Date("2026-12-27T00:00:00-06:00"), changeFrequency: "monthly" as const, priority: 0.9 })) : []),
     {
       url: absoluteUrl("/"),
       lastModified: siteLastModified,
